@@ -646,19 +646,19 @@ a:hover, a:focus {
   transition: 0.4s;
   font-weight: 700;
   font-size: 18px;
-}
 
-.active, .accordion:hover {
-  background-color: var(-color-accent: #95d5b2;);
-}
-
-.panel {
+  .panel {
   padding: 0 18px;
   margin-bottom: 30px;
   background-color: white;
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.2s ease-out;
+}
+}
+
+.accordion.active, .accordion:hover {
+  background-color: var(--color-accent);
 }
 
 .accordion:after {
@@ -669,8 +669,77 @@ a:hover, a:focus {
   margin-left: 5px;
 }
 
-.active:after {
+.accordion.active:after {
   content: "\2796"; /* Unicode character for "minus" sign (-) */
+}
+
+/* Flip card */
+
+.flip-card {
+  -webkit-perspective: 800;   
+          perspective: 800;
+        position: relative;
+        text-align: center;
+         min-width: 270px;
+    min-height: 178px;
+      z-index: 1;
+    transform-style: preserve-3d;
+    background-color: #fff;
+    border-radius:10px;
+    border: 3px solid var(--color-primary);
+}
+
+.front-card, .back-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+   padding: 15px;
+  justify-content: center;
+  align-items: center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: rotateX(0);
+  -webkit-transform: rotateX(0);
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  transition: 0.6s;
+ -webkit-transition: 0.6s;
+}
+
+.front-card {
+  transform: rotateY(0deg);
+}
+.flip-card:hover .front-card {
+  -webkit-transform: rotateX(-180deg);
+  transform: rotateX(-180deg);
+}
+
+.back-card {
+  -webkit-transform: rotateX(180deg);
+  transform: rotateX(180deg);
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .back-card {
+  -webkit-transform: rotateX(0deg);
+  transform: rotateX(0deg);
+}
+
+.flip-card .front-card img{
+  width: 270px;
+  height: 100%;
+}
+.flip-card  .img {
+   position: relaitve;
+   width: 270px;
+   height: 178px;
+   border: 2px solid #000;
+}
+
+.card-inner{
+  margin:0px !important;
 }
 
 /* Scroll-reveal animations */

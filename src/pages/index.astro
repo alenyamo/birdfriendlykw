@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CityCard from '../components/CityCard.astro';
+import FlipCard from '../components/FlipCard.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 import heroImage from '../assets/photos/hero-junco-green.jpg';
 import ctaImage from '../assets/photos/junco-feeding.jpg';
@@ -29,7 +29,7 @@ import ctaImage from '../assets/photos/junco-feeding.jpg';
       <ScrollReveal>
        <div class="jumbotron"> 
          <h3>City Bird Vote!</h3>
-         <p>Check out <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYT7pdYdrZkFwYOpUx4w2vbIFZxRaXOReoOWFV6K_eTpC9tQ/viewform" ref="noopener no" alt="" target="_blank">City Bird Voting Form<span><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></span></a> and cast your vote for the City Bird of Waterloo!
+         <p>Check out <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYT7pdYdrZkFwYOpUx4w2vbIFZxRaXOReoOWFV6K_eTpC9tQ/viewform" rel="noopener noreferrer" target="_blank">City Bird Voting Form<span><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></span></a> and cast your vote for the City Bird of Waterloo!
          </p>
          <p>Voting closes <strong>December 31st</strong>.</p>
        </div>
@@ -44,7 +44,7 @@ import ctaImage from '../assets/photos/junco-feeding.jpg';
         <div class="about-text">
           <p>
             We are official subcommittees of
-            <a href="https://www.waterlooregionnature.ca" target="_blank" rel="noopener" aria-label="Opens in the new window">Waterloo Region Nature <span><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></span></a>,
+            <a href="https://www.waterlooregionnature.ca" target="_blank" rel="noopener noreferrer" aria-label="Opens in the new window">Waterloo Region Nature <span><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></span></a>,
             dedicated to making Kitchener and Waterloo safer places for birds.
           </p>
           <p>
@@ -54,7 +54,7 @@ import ctaImage from '../assets/photos/junco-feeding.jpg';
           </p>
           <p>
             Kitchener achieved <strong>Bird Friendly City</strong> certification from
-            <a href="https://naturecanada.ca/defend-nature/how-you-help-us-take-action/bfc/" target="_blank" rel="noopener" aria-label="Opens in the new window">Nature Canada <span><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></span></a>
+            <a href="https://naturecanada.ca/defend-nature/how-you-help-us-take-action/bfc/" target="_blank" rel="noopener noreferrer" aria-label="Opens in the new window">Nature Canada <span><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></span></a>
             in 2024. Waterloo is now embarking on its own certification journey.
           </p>
         </div>
@@ -64,30 +64,33 @@ import ctaImage from '../assets/photos/junco-feeding.jpg';
 
   <section class="section">
     <div class="container">
+
       <ScrollReveal>
         <h2>Our Cities</h2>
-      </ScrollReveal>
-      <div class="city-cards">
-        <ScrollReveal delay={1}>
-          <CityCard
+		<div class="row">
+			<div class="col-lg-6 col-sm-12">
+       
+          <FlipCard
             city="Kitchener"
             href="/kitchener"
             status="certified"
             statusLabel="✓ Certified Bird Friendly City"
             description="Certified by Nature Canada in 2024. Working to protect birds through habitat restoration, collision prevention, and community engagement."
           />
-        </ScrollReveal>
-        <ScrollReveal delay={2}>
-          <CityCard
+      </div>
+      	<div class="col-lg-6 col-sm-12">
+          <FlipCard
             city="Waterloo"
             href="/waterloo"
             status="in-progress"
             statusLabel="◌ Getting Started"
             description="Embarking on the journey to Bird Friendly City certification. Building a team and developing an action plan."
           />
-        </ScrollReveal>
+        </div>
       </div>
-    </div>
+   
+    </ScrollReveal>
+ </div>
   </section>
 
   <section class="cta-section">

@@ -1,0 +1,31 @@
+---
+export interface Props {
+  city: string;
+  href: string;
+  status: 'certified' | 'in-progress';
+  statusLabel: string;
+  description: string;
+}
+
+const { city, href, status, statusLabel, description } = Astro.props;
+---
+
+				      <div class="flip-card">
+						<div class="card-inner">   
+          <div class="front-card"> 
+            
+              	<h3 class="card-title">{city}</h3>
+									<p class="card-text"><span class:list={['status', status === 'certified' ? 'status-certified' : 'status-in-progress']}>
+    {statusLabel}
+  </span></p>
+            </div>
+          </div> 
+          <div class="back-card"> 
+            <div class="card-inner"> 
+              <h5 class="card-title">{city}</h5>
+									<p class="card-text">{description}
+                    <span class="card-link">Learn more →</span>
+                  </p>
+            </div>
+          </div>
+      </div>
